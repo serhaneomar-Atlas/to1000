@@ -1,14 +1,20 @@
 {
-  "genere_le": "2026-12-02T01:51:32+00:00",
+  "genere_le": "2026-12-03T06:47:22+00:00",
   "pages_verifiees": 33,
-  "erreurs": 3,
+  "erreurs": 4,
   "alertes": 0,
   "entrees": [
     {
       "niveau": "erreur",
       "famille": "fraicheur",
       "ou": "stats.json",
-      "quoi": "donnée vieille de 3j (max 3 days, 0:00:00) — la synchro ne tourne probablement plus"
+      "quoi": "donnée vieille de 4j (max 3 days, 0:00:00) — la synchro ne tourne probablement plus"
+    },
+    {
+      "niveau": "erreur",
+      "famille": "fraicheur",
+      "ou": "news.json",
+      "quoi": "donnée vieille de 15.1h (max 12:00:00) — la synchro ne tourne probablement plus"
     },
     {
       "niveau": "erreur",
