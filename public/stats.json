@@ -8,8 +8,8 @@
   "season_goals": 28,
   "season_matches": 31,
   "goals_per_90": 1.03,
-  "last_updated": "2026-11-28T14:15:07.231670Z",
-  "version": 79,
+  "last_updated": "2026-12-04T18:55:15.621536Z",
+  "version": 80,
   "goal_sync_baseline": "2026-07-02T01:46:36Z",
   "processed_goal_event_ids": [
     "49680272",
@@ -46,12 +46,12 @@
     "date_iso": "2026-11-28T12:15Z"
   },
   "next_match": {
-    "home_team": "Al Nassr",
-    "away_team": "Al Qadsiah",
-    "competition": "Saudi Pro League",
-    "kickoff_utc": "2026-12-04T17:30Z",
-    "venue": "Al-Awwal Park",
-    "is_cr7_team_home": true,
+    "home_team": "Al-Gharafa",
+    "away_team": "Al Nassr",
+    "competition": "AFC Champions League Elite",
+    "kickoff_utc": "2026-12-08T16:00Z",
+    "venue": "Thani bin Jassim Stadium",
+    "is_cr7_team_home": false,
     "fotmob_url": ""
   },
   "goal_sync_matches": {
@@ -121,6 +121,15 @@
         "last_goal_opponent": "Al Ahli",
         "last_goal_competition": "Saudi Pro League"
       }
+    },
+    "401900441": {
+      "date_iso": "2026-12-04T17:30Z",
+      "credited_event_ids": [],
+      "pending": {
+        "56032087": "2026-12-04T18:54:36.909480Z"
+      },
+      "missing": {},
+      "prior_last_goal": null
     }
   }
 }
