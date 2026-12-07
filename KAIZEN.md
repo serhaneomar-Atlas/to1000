@@ -1,34 +1,34 @@
-# Kaizen — audit live to1000.com — 2026-11-30
+# Kaizen — audit live to1000.com — 2026-12-07
 
-> Audit automatique read-only (généré 2026-11-30 20:02 UTC). **Aucune correction appliquée** — ce rapport PROPOSE, il ne modifie pas le site. Source de vérité = le live `https://to1000.com`.
+> Audit automatique read-only (généré 2026-12-07 20:38 UTC). **Aucune correction appliquée** — ce rapport PROPOSE, il ne modifie pas le site. Source de vérité = le live `https://to1000.com`.
 
 ## 🔴 Priorité
+- `stats.json` périmé — 3.0 jours (2026-12-04T19:29:00.289943Z). Relancer `update_stats_v2.py`.
 - Pages clés en erreur: /blog/ → 404
 
 ## 🟠 À surveiller
 - Schema FAQPage présent — Google a retiré les rich results FAQ (mai 2026); inerte, retirable.
 
 ## 🟢 Sain
-- `news.json` frais — généré il y a 8.4h (2026-11-30T11:36:23.147771Z).
-- `stats.json` à jour — il y a 2.2 jours (2026-11-28T14:15:07.231670Z).
-- Compteur cohérent partout: 987.
-- Sitemap: 17854 URLs.
+- `news.json` frais — généré il y a 9.1h (2026-12-07T11:32:55.449837Z).
+- Compteur cohérent partout: 988.
+- Sitemap: 17853 URLs.
 
 ## 💡 Quick wins
 _—_
 
 ## 📊 Métriques
-- **news_generated_at**: 2026-11-30T11:36:23.147771Z
-- **news_items**: 50
-- **news_with_image**: 34
+- **news_generated_at**: 2026-12-07T11:32:55.449837Z
+- **news_items**: 46
+- **news_with_image**: 40
 - **news_feeds_failed**: None
-- **stats_goals**: 987
-- **stats_remaining**: 13
-- **stats_last_updated**: 2026-11-28T14:15:07.231670Z
-- **next_match**: Al Nassr vs Al Qadsiah (2026-12-04T17:30Z)
-- **home_goals_seen**: ['987']
-- **goals_page_title**: All 987 Goals
-- **sitemap_urls**: 17854
+- **stats_goals**: 988
+- **stats_remaining**: 12
+- **stats_last_updated**: 2026-12-04T19:29:00.289943Z
+- **next_match**: Al-Gharafa vs Al Nassr (2026-12-08T16:00Z)
+- **home_goals_seen**: ['988']
+- **goals_page_title**: All 988 Goals
+- **sitemap_urls**: 17853
 - **hreflang**: 2
 - **jsonld_blocks**: 7
 - **img_lazy**: 0/1
