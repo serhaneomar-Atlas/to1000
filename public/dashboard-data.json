@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-10T18:05:08.693297+00:00",
+  "generated_at": "2026-12-11T09:14:59.283807+00:00",
   "snapshot": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "goals": 988,
     "remaining": 12,
     "pct_to_1000": 98.8,
-    "news_items": 49,
-    "news_sources": 11,
+    "news_items": 48,
+    "news_sources": 9,
     "cr7_items": 0,
-    "article_pages": 36182,
-    "sitemap_urls": 36297
+    "article_pages": 36230,
+    "sitemap_urls": 36346
   },
   "deltas": {
     "goals": {
@@ -18,23 +18,23 @@
       "dir": "flat"
     },
     "news_items": {
-      "abs": 2,
-      "pct": 4.3,
-      "dir": "up"
+      "abs": -1,
+      "pct": -2.0,
+      "dir": "down"
     },
     "news_sources": {
-      "abs": 0,
-      "pct": 0.0,
-      "dir": "flat"
+      "abs": -2,
+      "pct": -18.2,
+      "dir": "down"
     },
     "article_pages": {
-      "abs": 98,
-      "pct": 0.3,
+      "abs": 48,
+      "pct": 0.1,
       "dir": "up"
     },
     "sitemap_urls": {
-      "abs": 96,
-      "pct": 0.3,
+      "abs": 49,
+      "pct": 0.1,
       "dir": "up"
     }
   },
@@ -1376,6 +1376,14 @@
       "news_sources": 11,
       "article_pages": 36182,
       "sitemap_urls": 36297
+    },
+    {
+      "date": "2026-12-11",
+      "goals": 988,
+      "news_items": 48,
+      "news_sources": 9,
+      "article_pages": 36230,
+      "sitemap_urls": 36346
     }
   ],
   "traffic": {
@@ -1385,38 +1393,30 @@
   "seo": {
     "ga4": true,
     "search_console": false,
-    "sitemap_urls": 36297,
+    "sitemap_urls": 36346,
     "news_prerendered": true,
     "canonical_clean_urls": true,
     "robots_has_sitemap": true
   },
   "source_breakdown": [
     {
-      "label": "L'Équipe",
-      "value": 11
-    },
-    {
       "label": "Mundo Deportivo",
-      "value": 11
-    },
-    {
-      "label": "Kicker",
-      "value": 6
-    },
-    {
-      "label": "Africa Top Sports",
-      "value": 4
-    },
-    {
-      "label": "Sportschau",
-      "value": 3
-    },
-    {
-      "label": "Le Figaro Sport",
-      "value": 3
+      "value": 24
     },
     {
       "label": "Olé",
+      "value": 6
+    },
+    {
+      "label": "BBC Sport",
+      "value": 4
+    },
+    {
+      "label": "L'Équipe",
+      "value": 4
+    },
+    {
+      "label": "Calciomio",
       "value": 3
     },
     {
@@ -1424,34 +1424,34 @@
       "value": 3
     },
     {
-      "label": "BBC Sport",
+      "label": "Sportschau",
       "value": 2
     },
     {
-      "label": "Hespress Sport",
-      "value": 2
+      "label": "Kicker",
+      "value": 1
     },
     {
-      "label": "Calciomio",
+      "label": "Le Monde — Sport",
       "value": 1
     }
   ],
   "lang_breakdown": [
     {
-      "label": "fr",
-      "value": 21
-    },
-    {
       "label": "es",
-      "value": 14
+      "value": 30
     },
     {
-      "label": "de",
-      "value": 9
+      "label": "fr",
+      "value": 8
     },
     {
       "label": "en",
-      "value": 5
+      "value": 7
+    },
+    {
+      "label": "de",
+      "value": 3
     }
   ],
   "marketing_log": [
@@ -1499,11 +1499,11 @@
     }
   ],
   "news_meta": {
-    "generated_at": "2026-12-10T18:05:03.366034Z",
+    "generated_at": "2026-12-11T09:14:54.134663Z",
     "tagline": "Le foot, droit au but.",
-    "feeds_fetched": 18,
-    "feeds_failed": 13,
-    "published": 49,
+    "feeds_fetched": 17,
+    "feeds_failed": 14,
+    "published": 48,
     "filtered_offtopic": null
   }
 }
