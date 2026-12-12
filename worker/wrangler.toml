@@ -1,0 +1,26 @@
+name = "to1000-match-watcher"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare honore ses crons (contrairement a GitHub Actions, qui saute ~98 %
+# des crons rapproches — mesure du 2026-12-12). Toutes les 5 min : le Worker
+# verifie s'il y a match et ne declenche GitHub que dans ce cas. Hors match il
+# s'arrete en quelques millisecondes, bien en dessous du palier gratuit.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+GH_OWNER = "serhaneomar-Atlas"
+GH_REPO = "to1000"
+GH_WORKFLOW = "update-cr7-goals.yml"
+GH_REF = "main"
+STATS_URL = "https://to1000.com/stats.json"
+
+# Memorise l'echeance de surveillance. Sans ce binding le Worker fonctionne
+# encore, mais en mode degrade : il ne rattrape pas le cas ou stats.json passe
+# au match suivant pendant que le match en cours se joue (le bug du 12/12).
+# Cree le namespace, puis colle son id ici :
+#   npx wrangler kv namespace create WATCH
+[[kv_namespaces]]
+binding = "WATCH"
+id = "REMPLACER_PAR_L_ID_RENVOYE_PAR_WRANGLER"
