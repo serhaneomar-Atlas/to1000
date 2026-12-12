@@ -1,15 +1,15 @@
 {
-  "goals": 988,
+  "goals": 989,
   "target": 1000,
-  "remaining": 12,
-  "last_goal_date": "2026-12-04",
-  "last_goal_opponent": "Al Qadsiah",
+  "remaining": 11,
+  "last_goal_date": "2026-12-12",
+  "last_goal_opponent": "Al Shabab",
   "last_goal_competition": "Saudi Pro League",
   "season_goals": 28,
   "season_matches": 31,
   "goals_per_90": 1.03,
-  "last_updated": "2026-12-12T16:40:01.658103Z",
-  "version": 86,
+  "last_updated": "2026-12-12T19:42:00.956266Z",
+  "version": 87,
   "goal_sync_baseline": "2026-07-02T01:46:36Z",
   "processed_goal_event_ids": [
     "49680272",
@@ -23,7 +23,8 @@
     "54471482",
     "55408105",
     "55621149",
-    "56032087"
+    "56032087",
+    "56383079"
   ],
   "milestone": {
     "label": "🏆 Saudi Pro League champion 2026",
@@ -31,20 +32,20 @@
     "note": "Premier titre de CR7 avec Al Nassr ! Doublé contre Damac (63', 81') — 4-1. Première Saudi Pro League du club depuis 2018-19."
   },
   "last_match": {
-    "home_team": "Al-Gharafa",
-    "away_team": "Al Nassr",
-    "score_home": 1,
-    "score_away": 3,
-    "date": "Dec 8",
-    "competition": "AFC Champions League Elite",
+    "home_team": "Al Nassr",
+    "away_team": "Al Shabab",
+    "score_home": 2,
+    "score_away": 1,
+    "date": "Dec 12",
+    "competition": "Saudi Pro League",
     "venue": "",
-    "is_cr7_team_home": false,
+    "is_cr7_team_home": true,
     "result": "W",
-    "cr7_scored": false,
-    "cr7_goal_num": null,
-    "cr7_minute": null,
+    "cr7_scored": true,
+    "cr7_goal_num": 989,
+    "cr7_minute": 58,
     "fotmob_url": "",
-    "date_iso": "2026-12-08T16:00Z"
+    "date_iso": "2026-12-12T16:00Z"
   },
   "next_match": {
     "home_team": "Al Fayha",
@@ -134,6 +135,19 @@
         "last_goal_date": "2026-11-24",
         "last_goal_opponent": "Al Sadd",
         "last_goal_competition": "AFC Champions League Elite"
+      }
+    },
+    "401900858": {
+      "date_iso": "2026-12-12T16:00Z",
+      "credited_event_ids": [
+        "56383079"
+      ],
+      "pending": {},
+      "missing": {},
+      "prior_last_goal": {
+        "last_goal_date": "2026-12-04",
+        "last_goal_opponent": "Al Qadsiah",
+        "last_goal_competition": "Saudi Pro League"
       }
     }
   }
