@@ -1,53 +1,45 @@
 {
-  "generated_at": "2026-12-12T19:47:53.567845+00:00",
+  "generated_at": "2026-12-13T08:37:08.143259+00:00",
   "snapshot": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "goals": 989,
     "remaining": 11,
     "pct_to_1000": 98.9,
-    "news_items": 46,
-    "news_sources": 9,
-    "cr7_items": 3,
-    "article_pages": 36324,
-    "sitemap_urls": 36484
+    "news_items": 49,
+    "news_sources": 12,
+    "cr7_items": 0,
+    "article_pages": 36372,
+    "sitemap_urls": 36488
   },
   "deltas": {
     "goals": {
-      "abs": 1,
-      "pct": 0.1,
-      "dir": "up"
-    },
-    "news_items": {
-      "abs": -2,
-      "pct": -4.2,
-      "dir": "down"
-    },
-    "news_sources": {
       "abs": 0,
       "pct": 0.0,
       "dir": "flat"
     },
+    "news_items": {
+      "abs": 3,
+      "pct": 6.5,
+      "dir": "up"
+    },
+    "news_sources": {
+      "abs": 3,
+      "pct": 33.3,
+      "dir": "up"
+    },
     "article_pages": {
-      "abs": 94,
-      "pct": 0.3,
+      "abs": 48,
+      "pct": 0.1,
       "dir": "up"
     },
     "sitemap_urls": {
-      "abs": 138,
-      "pct": 0.4,
+      "abs": 4,
+      "pct": 0.0,
       "dir": "up"
     }
   },
   "traffic_delta": null,
-  "alerts": [
-    {
-      "id": "cr7_goal:989",
-      "event": "cr7_goal",
-      "level": "info",
-      "title": "⚽ But CR7 — compteur à 989/1000",
-      "message": "+1 but(s). Plus que 11 avant l'histoire (98.9%)."
-    }
-  ],
+  "alerts": [],
   "history": [
     {
       "date": "2026-06-26",
@@ -1400,6 +1392,14 @@
       "news_sources": 9,
       "article_pages": 36324,
       "sitemap_urls": 36484
+    },
+    {
+      "date": "2026-12-13",
+      "goals": 989,
+      "news_items": 49,
+      "news_sources": 12,
+      "article_pages": 36372,
+      "sitemap_urls": 36488
     }
   ],
   "traffic": {
@@ -1409,7 +1409,7 @@
   "seo": {
     "ga4": true,
     "search_console": false,
-    "sitemap_urls": 36484,
+    "sitemap_urls": 36488,
     "news_prerendered": true,
     "canonical_clean_urls": true,
     "robots_has_sitemap": true
@@ -1417,27 +1417,19 @@
   "source_breakdown": [
     {
       "label": "Mundo Deportivo",
-      "value": 12
+      "value": 14
     },
     {
-      "label": "Le Figaro Sport",
+      "label": "L'Équipe",
       "value": 7
     },
     {
       "label": "Olé",
-      "value": 5
+      "value": 6
     },
     {
       "label": "BBC Sport",
-      "value": 4
-    },
-    {
-      "label": "L'Équipe",
-      "value": 4
-    },
-    {
-      "label": "Sportschau",
-      "value": 4
+      "value": 5
     },
     {
       "label": "Kicker",
@@ -1445,29 +1437,49 @@
     },
     {
       "label": "Africa Top Sports",
-      "value": 4
+      "value": 3
+    },
+    {
+      "label": "Le Figaro Sport",
+      "value": 3
     },
     {
       "label": "Calciomio",
       "value": 2
+    },
+    {
+      "label": "Hespress Sport",
+      "value": 2
+    },
+    {
+      "label": "FourFourTwo",
+      "value": 1
+    },
+    {
+      "label": "Le Quotidien du Sport",
+      "value": 1
+    },
+    {
+      "label": "Sportschau",
+      "value": 1
     }
   ],
   "lang_breakdown": [
     {
-      "label": "fr",
-      "value": 17
-    },
-    {
       "label": "es",
-      "value": 17
+      "value": 20
     },
     {
-      "label": "de",
-      "value": 8
+      "label": "fr",
+      "value": 18
     },
     {
       "label": "en",
-      "value": 4
+      "value": 6
+    },
+    {
+      "label": "de",
+      "value": 5
     }
   ],
   "marketing_log": [
@@ -1515,11 +1527,11 @@
     }
   ],
   "news_meta": {
-    "generated_at": "2026-12-12T19:47:47.146161Z",
+    "generated_at": "2026-12-13T08:37:04.408458Z",
     "tagline": "Le foot, droit au but.",
     "feeds_fetched": 18,
     "feeds_failed": 13,
-    "published": 46,
+    "published": 49,
     "filtered_offtopic": null
   }
 }
