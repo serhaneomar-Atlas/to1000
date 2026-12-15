@@ -51,6 +51,31 @@ Le serveur MCP est **deja configure** (`.mcp.json` + `scripts/mcp/analytics-mcp-
 Il reutilise **le meme compte de service** que le §2 — rien de nouveau a creer si tu l'as
 deja fait.
 
+### Raccourci : tout creer en une commande
+
+Si `gcloud` est installe sur ta machine (`gcloud auth login` une fois), ce bloc
+remplace les etapes 1 et 2 du §2 et l'etape 1 ci-dessous :
+
+```bash
+PROJECT=to1000-analytics   # ou le nom d'un projet existant
+
+gcloud projects create $PROJECT 2>/dev/null
+gcloud config set project $PROJECT
+gcloud services enable analyticsdata.googleapis.com analyticsadmin.googleapis.com
+gcloud iam service-accounts create ga4-reader --display-name "GA4 reader (to1000)"
+gcloud iam service-accounts keys create ga4-sa.json \
+  --iam-account "ga4-reader@$PROJECT.iam.gserviceaccount.com"
+
+echo "--> Ajoute CE compte en role Lecteur dans GA4 (Admin > Gestion des acces) :"
+echo "    ga4-reader@$PROJECT.iam.gserviceaccount.com"
+```
+
+Le fichier `ga4-sa.json` obtenu est ce qu'il faut coller dans la variable
+`GA4_SA_JSON`. Aucun role IAM n'est necessaire sur le projet : l'acces aux
+donnees se donne cote GA4, pas cote Google Cloud.
+
+> Ne colle jamais ce fichier dans une conversation : il contient une cle privee.
+
 ### Ce qu'il te reste a faire
 
 1. **Active la 2e API.** Le §2 n'active que « Google Analytics Data ». Le MCP a aussi
