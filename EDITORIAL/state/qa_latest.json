@@ -1,9 +1,15 @@
 {
-  "genere_le": "2026-12-15T01:11:43+00:00",
+  "genere_le": "2026-12-16T02:08:23+00:00",
   "pages_verifiees": 33,
-  "erreurs": 2,
+  "erreurs": 3,
   "alertes": 0,
   "entrees": [
+    {
+      "niveau": "erreur",
+      "famille": "fraicheur",
+      "ou": "news.json",
+      "quoi": "donnée vieille de 13.4h (max 12:00:00) — la synchro ne tourne probablement plus"
+    },
     {
       "niveau": "erreur",
       "famille": "coherence",
