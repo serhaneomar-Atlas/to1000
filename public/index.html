@@ -299,6 +299,27 @@
   .count .note{margin-top:14px;font-size:17px;max-width:44ch}
   @media (min-width:900px){.count{grid-template-columns:auto 1fr;gap:48px}}
 
+  /* ---- Les dix derniers (991 → 1000) ---- */
+  .sprint{margin:0 0 22px;padding:16px 0 18px;border-top:3px solid var(--ink)}
+  .sp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+  .sp-head h3{font-family:var(--sans);font-stretch:75%;font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1;margin:0}
+  .sp-slots{list-style:none;display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1vw,12px);margin:0;padding:0;max-width:760px}
+  .sp-slots li{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;font-family:var(--sans);font-weight:800;font-size:clamp(9px,2.2vw,18px);font-variant-numeric:tabular-nums;color:var(--ink-2);background:var(--paper)}
+  .sp-slots .sp-done{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .sp-slots .sp-last{background:var(--red);border-color:var(--red);color:#fff}
+  .sp-slots .sp-next{border-color:var(--red);color:var(--red);animation:spPulse 1.8s ease-in-out infinite}
+  .sp-slots .sp-final{border-width:3px;border-color:var(--red);color:var(--red)}
+  .sp-slots .sp-final.sp-done{background:var(--red);color:#fff}
+  .sp-wait .sp-done{opacity:0}
+  .sp-play .sp-done{animation:spPop .65s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0)*110ms)}
+  .sp-play .sp-fresh{animation:spPop .65s cubic-bezier(.2,1.5,.4,1) both,spFresh 1.1s ease-in-out 2;animation-delay:calc(var(--i,0)*110ms),calc(var(--i,0)*110ms + .65s)}
+  .sp-new{margin:12px 0 0;font-family:var(--sans);font-size:15px}
+  .sp-new b{color:var(--red);font-weight:800}
+  @keyframes spPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.5)}55%{box-shadow:0 0 0 9px rgba(200,16,46,0)}}
+  @keyframes spPop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.16);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes spFresh{50%{box-shadow:0 0 0 6px rgba(200,16,46,.35);transform:scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.sp-slots li{animation:none!important;opacity:1!important}}
+
   .goalgrid{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
   @media (min-width:640px){.goalgrid{gap:3px}}
   @media (min-width:1000px){.goalgrid{grid-template-columns:repeat(50,1fr);gap:4px}}
@@ -438,11 +459,16 @@
       <div class="ch-count"><span class="num ch-num" aria-label="991 buts">991</span><span class="num ch-target">/1000</span></div>
       <div>
         <p class="ch-meta">Il en reste <b>9</b>.</p>
-        <p class="meta ch-foot">Dernier but contre Al Kholood · Saudi Pro League</p>
+        <p class="meta ch-foot">Dernier but · 16 décembre 2026 · contre Al Fayha · Saudi Pro League</p>
         <p class="note" data-i18n="c_note">Chaque point ci-dessous est un but. Depuis le 5 novembre, les 146 points rouges ne bougeront plus : les derniers buts viendront d'Al Nassr.</p>
       </div>
     </div>
-    <div class="goalgrid ch-bar" role="progressbar" aria-valuenow="991" aria-valuemin="0" aria-valuemax="1000" aria-label="985 buts sur 1000" id="goalgrid"></div>
+    <div class="sprint" id="sprint">
+      <div class="sp-head"><h3 data-i18n="sp_title">Les dix derniers</h3><span class="meta" data-i18n="sp_hint">Une case s'allume à chaque but.</span></div>
+      <ol class="sp-slots" aria-hidden="true"><li class="sp-done sp-last" style="--i:0"><span>991</span></li><li class="sp-next" style="--i:1"><span>992</span></li><li class="" style="--i:2"><span>993</span></li><li class="" style="--i:3"><span>994</span></li><li class="" style="--i:4"><span>995</span></li><li class="" style="--i:5"><span>996</span></li><li class="" style="--i:6"><span>997</span></li><li class="" style="--i:7"><span>998</span></li><li class="" style="--i:8"><span>999</span></li><li class="sp-final" style="--i:9"><span>1000</span></li></ol>
+      <p class="sp-new" hidden></p>
+    </div>
+    <div class="goalgrid ch-bar" role="progressbar" aria-valuenow="991" aria-valuemin="0" aria-valuemax="1000" aria-label="991 / 1000" id="goalgrid"></div>
     <ul class="legend">
       <li><i></i><span><b>701</b> <span data-i18n="lg_eu">en Europe (Sporting, Manchester United, Real Madrid, Juventus)</span></span></li>
       <li class="lp"><i></i><span><b>146</b> <span data-i18n="lg_por">avec le Portugal, définitif</span></span></li>
@@ -537,7 +563,7 @@
       une_kicker:"Sélection · 5 novembre 2026",une_sf:"Après 23 ans, 234 matches et 146 buts, Cristiano Ronaldo quitte la sélection portugaise. Il rend le maillot n°7 et garde un objectif : 1000.",
       une_btn:"Lire l'hommage",une_btn2:"Où en est le compteur",une_alt:"Cristiano Ronaldo sous le maillot du Portugal",une_cap:"Coupe du monde 2022, Qatar. Photo : Wikimedia Commons.",
       f_caps:"sélections, record mondial",f_goals:"buts en sélection, record mondial",f_titles:"titres : Euro 2016, Ligues des nations 2019 et 2025",f_wc:"Coupes du monde, un but dans chacune",
-      c_title:"Le compteur",c_all:"Les buts un par un →",c_note:"Chaque point ci-dessous est un but. Depuis le 5 novembre, les 146 points rouges ne bougeront plus : les derniers buts viendront d'Al Nassr.",
+      sp_title:"Les dix derniers",sp_hint:"Une case s'allume à chaque but.",sp_new:"<b dir=\"ltr\">+{n}</b> depuis votre dernière visite ({a} → {b}).",sp_new_one:"<b dir=\"ltr\">+1</b> depuis votre dernière visite : le {b}e but.",c_title:"Le compteur",c_all:"Les buts un par un →",c_note:"Chaque point ci-dessous est un but. Depuis le 5 novembre, les 146 points rouges ne bougeront plus : les derniers buts viendront d'Al Nassr.",
       rem_line:"Il en reste <b>{n}</b>.",rem_one:"Plus qu'<b>un</b>.",rem_done:"<b>1000.</b> C'est fait.",last_goal:"Dernier but",vs:"contre",goals_unit:"buts",
       lg_eu:"en Europe (Sporting, Manchester United, Real Madrid, Juventus)",lg_por:"avec le Portugal, définitif",lg_nassr:"avec Al Nassr, en cours",lg_todo:"à marquer",
       m_title:"Les matches",m_btn2:"Coupe du monde →",m_kicker:"Prochain match",lm_kicker:"Dernier match",lm_scored:"Ronaldo a marqué",
@@ -553,7 +579,7 @@
       une_kicker:"National team · 5 November 2026",une_sf:"After 23 years, 234 matches and 146 goals, Cristiano Ronaldo leaves the Portugal team. He hands back the No. 7 shirt and keeps one target: 1000.",
       une_btn:"Read the tribute",une_btn2:"Where the counter stands",une_alt:"Cristiano Ronaldo in Portugal's shirt",une_cap:"2022 World Cup, Qatar. Photo: Wikimedia Commons.",
       f_caps:"caps, a world record",f_goals:"international goals, a world record",f_titles:"titles: Euro 2016, Nations League 2019 and 2025",f_wc:"World Cups, a goal in every one",
-      c_title:"The counter",c_all:"Every goal →",c_note:"Each dot below is a goal. Since 5 November the 146 red dots are final: the last goals will come for Al Nassr.",
+      sp_title:"The final ten",sp_hint:"One circle lights up with each goal.",sp_new:"<b dir=\"ltr\">+{n}</b> since your last visit ({a} → {b}).",sp_new_one:"<b dir=\"ltr\">+1</b> since your last visit: goal number {b}.",c_title:"The counter",c_all:"Every goal →",c_note:"Each dot below is a goal. Since 5 November the 146 red dots are final: the last goals will come for Al Nassr.",
       rem_line:"<b>{n}</b> to go.",rem_one:"<b>One</b> to go.",rem_done:"<b>1000.</b> Done.",last_goal:"Last goal",vs:"vs",goals_unit:"goals",
       lg_eu:"in Europe (Sporting, Manchester United, Real Madrid, Juventus)",lg_por:"for Portugal, final",lg_nassr:"for Al Nassr, ongoing",lg_todo:"to go",
       m_title:"Fixtures",m_btn2:"World Cup →",m_kicker:"Next match",lm_kicker:"Last match",lm_scored:"Ronaldo scored",
@@ -569,7 +595,7 @@
       une_kicker:"Selección · 5 de noviembre de 2026",une_sf:"Tras 23 años, 234 partidos y 146 goles, Cristiano Ronaldo deja la selección portuguesa. Devuelve la camiseta n.º 7 y conserva un objetivo: 1000.",
       une_btn:"Leer el homenaje",une_btn2:"Cómo va el contador",une_alt:"Cristiano Ronaldo con la camiseta de Portugal",une_cap:"Mundial 2022, Catar. Foto: Wikimedia Commons.",
       f_caps:"partidos, récord mundial",f_goals:"goles con la selección, récord mundial",f_titles:"títulos: Euro 2016, Nations League 2019 y 2025",f_wc:"Mundiales, con gol en todos",
-      c_title:"El contador",c_all:"Gol a gol →",c_note:"Cada punto es un gol. Desde el 5 de noviembre, los 146 puntos rojos ya no se moverán: los últimos goles llegarán con el Al Nassr.",
+      sp_title:"Los diez últimos",sp_hint:"Un círculo se enciende con cada gol.",sp_new:"<b dir=\"ltr\">+{n}</b> desde tu última visita ({a} → {b}).",sp_new_one:"<b dir=\"ltr\">+1</b> desde tu última visita: el gol {b}.",c_title:"El contador",c_all:"Gol a gol →",c_note:"Cada punto es un gol. Desde el 5 de noviembre, los 146 puntos rojos ya no se moverán: los últimos goles llegarán con el Al Nassr.",
       rem_line:"Faltan <b>{n}</b>.",rem_one:"Falta <b>uno</b>.",rem_done:"<b>1000.</b> Hecho.",last_goal:"Último gol",vs:"ante",goals_unit:"goles",
       lg_eu:"en Europa (Sporting, Manchester United, Real Madrid, Juventus)",lg_por:"con Portugal, definitivos",lg_nassr:"con el Al Nassr, en curso",lg_todo:"por marcar",
       m_title:"Partidos",m_btn2:"Mundial →",m_kicker:"Próximo partido",lm_kicker:"Último partido",lm_scored:"Ronaldo marcó",
@@ -585,7 +611,7 @@
       une_kicker:"المنتخب · 5 نوفمبر 2026",une_sf:"بعد 23 عاماً و234 مباراة و146 هدفاً، يغادر كريستيانو رونالدو منتخب البرتغال. يعيد القميص رقم 7 ويحتفظ بهدف واحد: الألف.",
       une_btn:"اقرأ التكريم",une_btn2:"أين وصل العدّاد",une_alt:"كريستيانو رونالدو بقميص البرتغال",une_cap:"كأس العالم 2022، قطر. الصورة: ويكيميديا كومنز.",
       f_caps:"مباراة دولية، رقم قياسي عالمي",f_goals:"هدفاً دولياً، رقم قياسي عالمي",f_titles:"ألقاب: يورو 2016، دوري الأمم 2019 و2025",f_wc:"نسخ من كأس العالم، سجّل في كلّ منها",
-      c_title:"العدّاد",c_all:"الأهداف واحداً واحداً ←",c_note:"كل نقطة هنا هدف. منذ 5 نوفمبر، النقاط الحمراء الـ146 لن تتغيّر: الأهداف الأخيرة ستأتي مع النصر.",
+      sp_title:"الأهداف العشرة الأخيرة",sp_hint:"تضيء دائرة مع كل هدف.",sp_new:"<b dir=\"ltr\">+{n}</b> منذ زيارتك الأخيرة (من {a} إلى {b}).",sp_new_one:"<b dir=\"ltr\">+1</b> منذ زيارتك الأخيرة: الهدف رقم {b}.",c_title:"العدّاد",c_all:"الأهداف واحداً واحداً ←",c_note:"كل نقطة هنا هدف. منذ 5 نوفمبر، النقاط الحمراء الـ146 لن تتغيّر: الأهداف الأخيرة ستأتي مع النصر.",
       rem_line:"تبقّى <b>{n}</b>.",rem_one:"تبقّى <b>هدف واحد</b>.",rem_done:"<b>1000.</b> تحقّق.",last_goal:"آخر هدف",vs:"ضد",goals_unit:"هدف",
       lg_eu:"في أوروبا (سبورتينغ، مانشستر يونايتد، ريال مدريد، يوفنتوس)",lg_por:"مع البرتغال، نهائية",lg_nassr:"مع النصر، مستمرة",lg_todo:"متبقية",
       m_title:"المباريات",m_btn2:"كأس العالم ←",m_kicker:"المباراة القادمة",lm_kicker:"المباراة الأخيرة",lm_scored:"رونالدو سجّل",
@@ -655,6 +681,7 @@
       foot.textContent=bits.join(' · ');
     }
     document.querySelectorAll('.livepill').forEach(function(e){e.textContent=goals;});
+    renderSprint(goals,target);
 
     var m=s.next_match, fx=document.getElementById('fixture');
     if(fx){
@@ -668,6 +695,41 @@
       }
     }
     renderLastMatch(s.last_match);
+  }
+  // Les dix derniers buts (991 → 1000) : une case par but, la suivante
+  // pulse. Les cases s'allument une à une quand la section devient visible ;
+  // celles marquées depuis la dernière visite (localStorage) clignotent.
+  var SP={shown:-1,from:0,fresh:null,played:false};
+  function renderSprint(goals,target){
+    var box=document.getElementById('sprint'); if(!box)return;
+    var ol=box.querySelector('.sp-slots'), start=target-9;
+    if(goals!==SP.shown){
+      if(SP.shown<0){
+        var seen=null; try{seen=parseInt(localStorage.getItem('to1000_seen_goals'),10);}catch(e){}
+        if(seen>0&&seen<goals&&goals-seen<=10)SP.fresh={a:seen,b:goals};
+        SP.from=SP.fresh?SP.fresh.a+1:Infinity;
+      }else{SP.from=SP.shown+1;SP.fresh={a:SP.shown,b:goals};}
+      try{localStorage.setItem('to1000_seen_goals',String(goals));}catch(e){}
+      var html='';
+      for(var n=start,i=0;n<=target;n++,i++){
+        var c=[]; if(n<=goals)c.push('sp-done'); if(n===goals)c.push('sp-last'); if(n===goals+1)c.push('sp-next'); if(n===target)c.push('sp-final');
+        if(n<=goals&&n>=SP.from)c.push('sp-fresh');
+        html+='<li class="'+c.join(' ')+'" style="--i:'+i+'"><span>'+n+'</span></li>';
+      }
+      var live=SP.shown>=0; SP.shown=goals; ol.innerHTML=html;
+      if(!live&&!SP.played)playSprint(box,ol);
+    }
+    var msg=box.querySelector('.sp-new'), f=SP.fresh;
+    if(msg){msg.hidden=!f; if(f){var d=f.b-f.a; msg.innerHTML=(d===1?t('sp_new_one'):t('sp_new')).replace('{n}',d).replace('{a}',f.a).replace('{b}',f.b);}}
+  }
+  function playSprint(box,ol){
+    if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){SP.played=true;return;}
+    ol.classList.add('sp-wait');
+    var io=new IntersectionObserver(function(es){
+      if(!es.some(function(e){return e.isIntersecting;}))return;
+      io.disconnect(); SP.played=true; ol.classList.remove('sp-wait'); ol.classList.add('sp-play');
+    },{threshold:.4});
+    io.observe(box);
   }
   // On ne montre le dernier match que si le score est réellement connu.
   function renderLastMatch(lm){
@@ -710,7 +772,7 @@
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lang-sw button'); if(b)setLang(b.getAttribute('data-l'));});
 
   applyStatic();
-  if(window.To1000Grid){To1000Grid.render(document.getElementById('goalgrid'),985,1000);}
+  if(window.To1000Grid){To1000Grid.render(document.getElementById('goalgrid'),991,1000);}
   // Un onglet ouvert reçoit les buts confirmés et les nouvelles sans rechargement.
   var loadingStats=false, loadingNews=false;
   function refreshStats(){

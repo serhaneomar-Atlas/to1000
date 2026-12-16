@@ -95,7 +95,10 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
     # rejoueraient les titres mi-arabes mi-latins et le correctif n'aurait aucun
     # effet visible.
     # v9 : tri de pertinence mondial, sans prétendre vérifier l'actualité par mémoire.
-    cache_key = "edtv9:" + translator_hash(title, summary, src, langs) if getattr(translator, "cache", None) else None
+    # v10 (16/12/2026, demande d'Omar) : on ne RÉSUME plus, on REFORMULE
+    # l'article entier (format « deep » long) puis on le traduit — les pages
+    # de 40-70 mots étaient trop minces pour le lecteur comme pour Google.
+    cache_key = "edtv10:" + translator_hash(title, summary, src, langs) if getattr(translator, "cache", None) else None
     if cache_key and translator.cache:
         cached = translator.cache.get(cache_key)
         if cached and (cached.get("publish") is False or
@@ -168,21 +171,30 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
         "l'article : résultat, décision, chiffre, transfert, conséquence. PAS le "
         "premier paragraphe par défaut, PAS un détail secondaire, PAS une "
         "reformulation du titre.\n"
-        "2. Choisis le format de restitution adapté à la matière :\n"
-        "   • \"brief\"   — un seul fait clair → 1 paragraphe (40-70 mots)\n"
-        "   • \"deep\"    — article riche, plusieurs angles → 2 à 3 paragraphes "
-        "(90-200 mots au total)\n"
-        "   • \"bullets\" — plusieurs faits distincts, récap, liste → 3 à 5 puces "
-        "(12-25 mots chacune)\n"
-        "   Dans le doute, prends le format le plus court qui conserve les faits : mieux vaut garder une "
-        "information que la perdre.\n"
+        "2. NE RÉSUME PAS : REFORMULE L'ARTICLE EN ENTIER, avec tes propres "
+        "mots. Le lecteur doit trouver chez nous TOUTE l'information du source "
+        "(faits, chiffres, contexte, déclarations, conséquences), dans un ordre "
+        "clair, sans avoir besoin d'aller le lire ailleurs. Choisis le format :\n"
+        "   • \"deep\"    — PAR DÉFAUT dès que l'article complet est disponible → "
+        "4 à 7 paragraphes, 250-450 mots au total (moins seulement si le source "
+        "est lui-même plus court). Chaque paragraphe = un angle : le fait, son "
+        "contexte, les chiffres, les réactions, la suite.\n"
+        "   • \"brief\"   — source très court ou seule l'amorce est disponible "
+        "→ 1 à 2 paragraphes (60-130 mots), sans rien extrapoler.\n"
+        "   • \"bullets\" — récap de plusieurs faits distincts (résultats, "
+        "liste de transferts…) → 4 à 8 puces de 15-35 mots.\n"
+        "   Garde TOUTES les informations du source : on préfère un article "
+        "complet à un article court. Une déclaration peut être citée "
+        "brièvement entre guillemets avec son auteur (une phrase maximum par "
+        "citation) ; tout le reste est réécrit.\n"
         "3. Écris, dans la LANGUE SOURCE de l'article :\n"
         "   • title   : percutant, fidèle, ≤ 80 caractères\n"
         "   • lead    : UNE phrase, 15-28 mots — LA nouvelle, voix active, le "
         "fait d'abord. C'est ce que le lecteur voit sur la carte du fil.\n"
-        "   • body    : le développement au format choisi (liste de paragraphes "
-        "ou liste de puces). Il apporte ce que le lead ne dit pas : contexte, "
-        "chiffres, conséquences, réactions. JAMAIS une répétition du lead.\n\n"
+        "   • body    : l'article reformulé au format choisi (liste de "
+        "paragraphes ou liste de puces). Il apporte ce que le lead ne dit pas : "
+        "contexte, chiffres, conséquences, réactions. JAMAIS une répétition du "
+        "lead.\n\n"
         "EXACTITUDE : n'ajoute AUCUN fait absent du source. Ne recopie pas de "
         "phrase du source — réécris. « primer capitán / primera capitana » "
         "désigne le RANG dans la hiérarchie des capitaines (capitaine n°1), "
@@ -194,7 +206,7 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
         "écris « pour la suite du tournoi ».\n" + ANTI_IA + "\n"
         'JSON : {"title": "...", "lead": "...", "format": "brief|deep|bullets", '
         '"body": ["...", "..."]}',
-        write_payload, max_tokens=900)
+        write_payload, max_tokens=2600)
     if not redac or not redac.get("lead"):
         return None
     fmt = redac.get("format") if redac.get("format") in FORMATS else "brief"
@@ -208,14 +220,15 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
         "chaque langue cible. TRANSCRÉE ce paquet — surtout PAS de mot-à-mot : "
         "phrasé naturel d'un journaliste sportif natif, idiomes du pays, registre "
         "flash info. Garde les chiffres et scores exacts. Conserve le MÊME nombre "
-        "d'éléments dans body, dans le même ordre.\n"
+        "d'éléments dans body, dans le même ordre, et la même longueur : "
+        "traduis TOUT, n'abrège rien.\n"
         "Langues cibles : " + names + "\n" + prompt_block(terms, langs) + "\n" + ANTI_IA + "\n"
         'JSON : {"fr": {"title": "...", "lead": "...", "body": ["..."]}, ...} '
         "(une entrée par langue cible)",
         json.dumps({"source_lang": src, "title": redac.get("title") or title,
                     "lead": redac["lead"], "format": fmt, "body": body_parts},
                    ensure_ascii=False),
-        max_tokens=2200)
+        max_tokens=9000)
     if not trad:
         return None
 
@@ -239,7 +252,9 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
         "= rang n°1, pas une première historique ; sujet féminin → féminin "
         "partout ;\n"
         "• le lead porte bien L'INFORMATION CENTRALE, pas une paraphrase du titre ;\n"
-        "• body apporte du neuf par rapport au lead, sans redite ;\n"
+        "• body apporte du neuf par rapport au lead, sans redite, et reprend "
+        "TOUTE l'information du source reformulée — ne le raccourcis jamais ; "
+        "aucune phrase recopiée du source hors courte citation attribuée ;\n"
         "• NOMS PROPRES intacts dans les langues latines : un club ne se traduit "
         "jamais (« Real Madrid » n'est pas « Royal Madrid », « Córdoba » n'est "
         "pas « Cordoue »). En ARABE c'est l'inverse : AUCUN mot en alphabet "
@@ -254,7 +269,7 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
         json.dumps({"source": {"title": title, "text": body[:6000],
                                 "lu": origin},
                     "proposition": trad}, ensure_ascii=False),
-        max_tokens=2400)
+        max_tokens=9000)
     if not valid or "publish" not in valid:
         return None
 
@@ -265,7 +280,7 @@ def chief_editor_review(translator, title: str, summary: str, src: str,
             e = (final.get(l) or {})
             t = str(e.get("title", "")).strip()[:300]
             lead = str(e.get("lead", "")).strip()[:600]
-            parts = [str(p).strip()[:800] for p in (e.get("body") or []) if str(p).strip()]
+            parts = [str(p).strip()[:1400] for p in (e.get("body") or []) if str(p).strip()]
             if t and lead:
                 i18n[l] = {
                     "title": t,
