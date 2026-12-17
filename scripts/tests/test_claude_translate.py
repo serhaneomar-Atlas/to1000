@@ -99,3 +99,71 @@ def test_non_article_ecarte_et_plus_redemande(env):
     ct.save(ct.NEWS, {"items": [_item()]})
     ct.cmd_prepare(10)
     assert json.loads((ct.WORK / "todo.json").read_text(encoding="utf-8"))["items"] == []
+
+
+# ── rédaction complète (16/12/2026) ────────────────────────────────────────
+ARTICLE_ES = ("El Real Madrid venció 2-0 al Getafe en el Bernabéu con goles de Vinícius y Mbappé. "
+              "El equipo blanco dominó de principio a fin y suma cinco victorias seguidas en la liga. ") * 12
+
+
+def _para(lang, n):
+    base = {"fr": "Le Real Madrid a dominé Getafe du début à la fin de la rencontre au stade Bernabéu ce soir-là",
+            "en": "Real Madrid controlled the game against Getafe from start to finish at the Bernabéu that night",
+            "es": "Los blancos controlaron el encuentro ante los azulones de principio a fin aquella noche en casa",
+            "ar": "سيطر ريال مدريد على المباراة أمام خيتافي من البداية حتى النهاية في ملعب برنابيو تلك الليلة"}[lang]
+    return f"{base} ({n}). " * 4
+
+
+def _article(lang):
+    return {"title": GOOD.get(lang, {"title": "Los blancos ganan al Getafe"})["title"],
+            "summary": GOOD.get(lang, {"summary": "Los blancos vencieron 2-0 al Getafe en casa."})["summary"],
+            "body": [_para(lang, i) for i in range(4)]}
+
+
+def _write_todo(env):
+    ct.WORK.mkdir(exist_ok=True)
+    (ct.WORK / "write").mkdir(exist_ok=True)
+    ct.save(ct.WORK / "write_todo.json", {"items": [{
+        "id": "a1", "src_lang": "es", "title": "El Real Madrid gana al Getafe",
+        "summary": "El Real Madrid venció 2-0 al Getafe en el Bernabéu.", "article": ARTICLE_ES}]})
+
+
+def test_article_redige_remplace_le_chapo_et_survit_au_rafraichissement(env):
+    _write_todo(env)
+    ct.save(ct.WORK / "write" / "a1.json", {"id": "a1", "i18n": {l: _article(l) for l in ct.LANGS}})
+    ct.cmd_ingest_write()
+    it = json.loads(ct.NEWS.read_text(encoding="utf-8"))["items"][0]
+    for l in ct.LANGS:
+        assert publishable(it, l) and len(it["i18n"][l]["body"]) == 4, l
+        assert it["i18n"][l]["format"] == "deep"
+    ct.save(ct.NEWS, {"items": [_item()]})          # news-sync reconstruit le fil
+    ct.cmd_merge()
+    it = json.loads(ct.NEWS.read_text(encoding="utf-8"))["items"][0]
+    assert it["i18n"]["es"]["body"] and it["i18n"]["fr"]["body"]
+    ct.cmd_merge()                                  # idempotent
+    assert json.loads(ct.NEWS.read_text(encoding="utf-8"))["items"][0]["i18n"]["es"]["body"]
+
+
+def test_article_copie_ou_trop_court_rejete(env):
+    _write_todo(env)
+    copie = _article("es"); copie["body"] = [ARTICLE_ES[:600], ARTICLE_ES[600:1200], ARTICLE_ES[1200:1800]]
+    court = _article("fr"); court["body"] = ["Le Real a gagné.", "Deux buts.", "Fin."]
+    ct.save(ct.WORK / "write" / "a1.json", {"id": "a1", "i18n": {"es": copie, "fr": court, "en": _article("en")}})
+    ct.cmd_ingest_write()
+    it = json.loads(ct.NEWS.read_text(encoding="utf-8"))["items"][0]
+    assert not it["i18n"]["es"].get("body")         # copie du source : refusée
+    assert not publishable(it, "fr")                # trop court : refusé
+    assert it["i18n"]["en"]["body"]
+
+
+def test_prepare_write_ignore_les_articles_deja_rediges(env, monkeypatch):
+    import lib.article_fetch as af
+    monkeypatch.setattr(af, "article_text", lambda url, fb="": (ARTICLE_ES, "full"))
+    feed = {"items": [dict(_item("a1"), url="https://x.test/1", score=5),
+                      dict(_item("a2"), url="https://x.test/2", score=9),
+                      dict(_item("redac-x"), url="https://x.test/3", score=99)]}
+    feed["items"][0]["i18n"]["es"]["body"] = ["§1", "§2", "§3"]
+    ct.save(ct.NEWS, feed)
+    ct.cmd_prepare_write(4)
+    todo = json.loads((ct.WORK / "write_todo.json").read_text(encoding="utf-8"))["items"]
+    assert [t["id"] for t in todo] == ["a2"] and todo[0]["article"] == ARTICLE_ES

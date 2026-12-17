@@ -252,7 +252,7 @@ ARTICLE_UI = {
         "nav_goals": "Tous les buts", "nav_news": "Actualités", "nav_wc": "Coupe du monde",
         "nav_about": "À propos", "nav_privacy": "Confidentialité", "nav_contact": "Contact",
         "by": "D'après", "photo": "Photo via",
-        "src_txt": "Ce texte résume un article publié par",
+        "src_txt": "Article rédigé d’après les informations de",
         "read_orig": "Lire l'article original",
         "share": "Partager", "copy": "Copier le lien", "copied": "Lien copié",
         "cb_lbl": "Le compteur", "cb_goals": "buts en carrière pour Cristiano Ronaldo",
@@ -270,7 +270,7 @@ ARTICLE_UI = {
         "nav_goals": "All goals", "nav_news": "News", "nav_wc": "World Cup",
         "nav_about": "About", "nav_privacy": "Privacy", "nav_contact": "Contact",
         "by": "Based on", "photo": "Photo via",
-        "src_txt": "This story summarises an article published by",
+        "src_txt": "Written from reporting by",
         "read_orig": "Read the original article",
         "share": "Share", "copy": "Copy link", "copied": "Link copied",
         "cb_lbl": "The counter", "cb_goals": "career goals for Cristiano Ronaldo",
@@ -288,7 +288,7 @@ ARTICLE_UI = {
         "nav_goals": "Todos los goles", "nav_news": "Noticias", "nav_wc": "Mundial",
         "nav_about": "Quiénes somos", "nav_privacy": "Privacidad", "nav_contact": "Contacto",
         "by": "Según", "photo": "Foto vía",
-        "src_txt": "Este texto resume un artículo publicado por",
+        "src_txt": "Artículo redactado a partir de la información de",
         "read_orig": "Leer el artículo original",
         "share": "Compartir", "copy": "Copiar el enlace", "copied": "Enlace copiado",
         "cb_lbl": "El contador", "cb_goals": "goles en la carrera de Cristiano Ronaldo",
@@ -306,7 +306,7 @@ ARTICLE_UI = {
         "nav_goals": "كل الأهداف", "nav_news": "الأخبار", "nav_wc": "كأس العالم",
         "nav_about": "من نحن", "nav_privacy": "الخصوصية", "nav_contact": "اتصل بنا",
         "by": "نقلاً عن", "photo": "الصورة عبر",
-        "src_txt": "يلخّص هذا النص مقالاً نشره",
+        "src_txt": "كُتب هذا المقال استناداً إلى ما نشره",
         "read_orig": "اقرأ المقال الأصلي",
         "share": "مشاركة", "copy": "انسخ الرابط", "copied": "تم نسخ الرابط",
         "cb_lbl": "العدّاد", "cb_goals": "هدفاً في مسيرة كريستيانو رونالدو",
@@ -632,7 +632,7 @@ def render_article(item: dict, all_items: list | None = None) -> str:
     source_html = (
         f'<div class="src-box">'
         f'<h2 class="label" data-i18n="src">Source</h2>'
-        f'<p class="src-line"><span data-i18n="src_txt">Ce texte résume un article publié par</span> <b><bdi>{h(source)}</bdi></b>.</p>'
+        f'<p class="src-line"><span data-i18n="src_txt">Article rédigé d’après les informations de</span> <b><bdi>{h(source)}</bdi></b>.</p>'
         f'{_orig_btn}</div>'
     )
 

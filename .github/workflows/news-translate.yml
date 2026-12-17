@@ -1,5 +1,10 @@
 name: News translate (Claude, abonnement Max)
 
+# Depuis le 16/12/2026, ce workflow RÉDIGE aussi : les 4 meilleurs articles du
+# fil sont lus en entier à la source puis réécrits par Claude dans les 4 langues
+# (titre, chapô, 4 à 7 paragraphes). Avant, le site n'affichait que le chapô RSS
+# de la source, c'est-à-dire sa première phrase.
+
 # Pourquoi : depuis le 23/10/2026, Gemini refuse toutes les demandes (HTTP 402,
 # crédit prépayé épuisé). Plus aucune actu n'était traduite : chaque article
 # ne s'affichait que dans sa langue d'origine, et rien en arabe.
@@ -35,7 +40,7 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     steps:
@@ -54,12 +59,70 @@ jobs:
           echo "::warning::CLAUDE_CODE_OAUTH_TOKEN absent : aucune traduction ce run."
           echo "::warning::Créer le jeton avec 'claude setup-token', puis GitHub > Settings > Secrets and variables > Actions > New repository secret."
 
-      - name: Préparer le lot (articles sans version fr/en/es/ar publiable)
-        id: prep
+      - name: Choisir les articles à rédiger et lire les sources en entier
+        id: wprep
         if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
         run: |
           pip install feedparser >/dev/null
-          python scripts/claude_translate.py prepare --limit 15
+          python scripts/claude_translate.py prepare-write --limit 4
+
+      - name: Claude rédige les articles (4 langues)
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != '' && steps.wprep.outputs.write_count != '0'
+        continue-on-error: true     # une rédaction ratée ne bloque pas les traductions
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: '--allowedTools Read,Write --max-turns 20'
+          prompt: |
+            Tu es journaliste à to1000.com, site d'actualité football lu en français,
+            anglais, espagnol et arabe. Tu écris des articles, pas des résumés.
+
+            1. Lis `.translate/write_todo.json`. Chaque entrée contient : `title` et
+               `summary` (le titre et le chapô de la source), `article` (le TEXTE
+               COMPLET de l'article source, dans sa langue `src_lang`), `source`,
+               `consignes_noms` (orthographe des noms propres : suis-la à la lettre).
+            2. Pour CHAQUE entrée, écris le fichier `.translate/write/<id>.json` :
+               {"id": "<id>", "i18n": {
+                 "fr": {"title": "...", "summary": "...", "body": ["§1", "§2", ...]},
+                 "en": {...}, "es": {...}, "ar": {...}}}
+               Les quatre langues sont obligatoires, y compris la langue de la source.
+            3. Si l'entrée n'est pas une vraie information (direct minute par minute,
+               « comment regarder », paris/cotes, compositions probables, publicité),
+               ou si elle raconte le même événement qu'une autre entrée du lot, écris
+               seulement {"id": "<id>", "skip": "<raison en 5 mots>"}.
+
+            L'article :
+            - Titre : ≤ 110 caractères, donne l'information (score, nom, fait), sans
+              point d'exclamation ni question racoleuse.
+            - Chapô (`summary`) : 2 phrases qui disent l'essentiel. Ce n'est PAS la
+              première phrase de la source recopiée ou traduite.
+            - Corps (`body`) : 4 à 6 paragraphes, 220 à 400 mots au total. Dans
+              l'ordre : ce qui s'est passé (faits, minutes, buteurs, chiffres) ;
+              comment c'est arrivé ; le contexte (classement, série, enjeu) ; une ou
+              deux citations courtes s'il y en a, attribuées ; la suite (prochain
+              match, échéance) si la source la donne.
+            - Tout l'article vient de la source : mêmes faits, chiffres, noms. Rien
+              d'inventé, aucune opinion, aucun pronostic.
+            - Tes propres mots : ne recopie jamais une phrase de la source, ne suis
+              pas son plan paragraphe par paragraphe. Seules les citations entre
+              guillemets sont reprises telles quelles.
+            - Chaque langue est écrite comme par un journaliste de cette langue, pas
+              traduite mot à mot. Les noms de clubs ne se traduisent pas.
+            - Français : typographie française (« », espace avant : ; ? !).
+            - Arabe : arabe standard de la presse sportive, noms propres translittérés,
+              aucun mot en alphabet latin (chiffres et scores en chiffres occidentaux).
+            - Interdits : « il convient de noter », « force est de constater »,
+              « véritable », « incontournable », « en somme », phrases de conclusion
+              sur l'avenir ou sur ce que « cela prouve ».
+
+      - name: Valider et publier les articles rédigés
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != '' && steps.wprep.outputs.write_count != '0'
+        run: python scripts/claude_translate.py ingest-write
+
+      - name: Préparer le lot (articles sans version fr/en/es/ar publiable)
+        id: prep
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
+        run: python scripts/claude_translate.py prepare --limit 15
 
       - name: Claude traduit le lot
         if: env.CLAUDE_CODE_OAUTH_TOKEN != '' && steps.prep.outputs.count != '0'
@@ -99,9 +162,9 @@ jobs:
 
       - name: Valider et appliquer les traductions
         id: apply
-        if: env.CLAUDE_CODE_OAUTH_TOKEN != '' && steps.prep.outputs.count != '0'
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
         run: |
-          python scripts/claude_translate.py ingest
+          if [ "${{ steps.prep.outputs.count }}" != "0" ]; then python scripts/claude_translate.py ingest; fi
           python scripts/news_to_html.py || true
           python scripts/prerender_news.py || true
           python scripts/rss_generator.py || true
