@@ -5,6 +5,13 @@
 
 ---
 
+### [2026-12-23 ~20:00 UTC] — Claude (cloud) — **But n° 992 crédité à la main (Supercoupe saoudienne)**
+- Fait : 992 buts, 8 restants, Al Nassr 145 ; dernier match Al Ahli 1-3 Al Nassr (finale, penalty 72e). Sources : ESPN (article), beIN Sports, captures d'Omar. Textes statiques de l'accueil (dernier but, cases, grille) alignés.
+- Cause : ESPN ne publie aucun flux pour la Supercoupe saoudienne ; le guetteur ne voyait donc aucun match ce jour-là. Championnat, Coupe du Roi et Ligue des champions d'Asie Elite sont, eux, bien suivis.
+- Contrôle : 215 tests verts ; simulation du passage automatique suivant : ni recul ni doublon.
+- Reste (connu, antérieur) : la liste « Tous les buts » s'arrête au n° 968, 24 fiches à écrire (969 à 992).
+- Commit : poussé sur main
+
 ### [2026-11-06 ~20:00 UTC] — Claude Code (desktop) — **Traduction de secours par Claude (abonnement Max)**
 - Fait : workflow news-translate.yml (toutes les heures) + scripts/claude_translate.py (prepare / ingest / merge). Claude traduit les actus sans version fr/en/es/ar publiable, écarte les non-articles (directs, paris) ; chaque traduction est validée (longueurs, arabe en lettres arabes, pas de copie du source), rangée dans EDITORIAL/state/claude_translations.json et réappliquée par news-sync après chaque rafraîchissement. Moteur « redaction » (déjà accepté par le contrat de langue). 6 tests.
 - État : en attente du secret CLAUDE_CODE_OAUTH_TOKEN (absent du dépôt : il bloque aussi ai-editorial depuis mai). Sans lui, le workflow se met en pause proprement.

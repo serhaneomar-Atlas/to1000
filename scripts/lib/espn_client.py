@@ -40,6 +40,10 @@ AFC_ELITE = "afc.champions"   # AFC Champions League Elite (vérifié ESPN 2026-
 KINGS_CUP = "ksa.kings.cup"   # Coupe du Roi saoudienne (vérifié ESPN 2026-10-12)
 # Fix 2026-10-12 : Al Nassr joue la Ligue des champions AFC ELITE (afc.champions),
 # pas la « Two » (afc.cup). Le but n° 981 (Neftchi, 12/10) n'a jamais été vu.
+# Constat 2026-12-23 : ESPN ne publie AUCUN flux pour la Supercoupe saoudienne
+# (absente de sa liste des ligues et du calendrier « all » d'Al Nassr). Un but
+# dans cette compétition ne peut pas être détecté ici : le créditer à la main
+# dans stats.json (ex. n° 992, 23/12/2026), puis lancer update_html_counts.py.
 AL_NASSR_LEAGUES = [SAUDI_PL, AFC_ELITE, AFC_CUP, KINGS_CUP]
 AL_NASSR_ID = 817
 CR7_ATHLETE_ID = 22774
